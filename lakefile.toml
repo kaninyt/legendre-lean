@@ -1,0 +1,21 @@
+name = "legendre-lean"
+version = "0.1.0"
+defaultTargets = ["Bounds"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Windows"
+
+[[lean_lib]]
+name = "Replication"
+
+[[lean_lib]]
+name = "Squares"
+
+[[lean_lib]]
+name = "Moments"
+
+[[lean_lib]]
+name = "Bounds"

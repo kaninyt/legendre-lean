@@ -1,4 +1,4 @@
-// Rigorous endpoint evaluation for WEIGHTS.md. All endpoints are BigInts in
+// Rigorous endpoint evaluation for WEIGHTS.md and SHARED.md. All endpoints are BigInts in
 // units of 10^-32. Analytic hypotheses and monotonicity are explained there.
 // No call to a floating point logarithm, exponential or root is involved.
 import assert from 'node:assert/strict';
@@ -41,13 +41,13 @@ function log(n,d=1) {
   return add(shortLog(a,b),mul(q(k),ln2));
 }
 function exp(x) {
-  assert.ok(x[0]>=0n && x[1]<=13n*Q);
+  assert.ok(x[0]>=0n && x[1]<=16n*Q);
   let s=one, p=one;
   for (let j=1; j<=120; ++j) {
     p=div(mul(p,x),q(j));
     s=add(s,p);
   }
-  // Starting at term 121 the ratio to the next term is at most 13/122.
+  // Starting at term 121 the ratio to the next term is at most 16/122.
   return add(s,[0n,mul(two,div(mul(p,x),q(121)))[1]]);
 }
 const invExp = x => div(one,exp(x));
@@ -85,3 +85,34 @@ assert.ok(U[1] < q(6406,1000)[0]);
 assert.ok(R[1] < q(7,2000)[0]);
 assert.ok(result[0] > q(1394,1000)[1]);
 console.log('Endpoint enclosures passed. The external sieve estimates are not tested here.');
+
+// SharedSieve.lean. Use the same product in both estimates and subtract
+// before applying its lower bound. Here param.s100 is 100 times the level s.
+function shared({power,s100,epsNumer,c1,c2,limits}) {
+  const L=mul(q(power),log(10));
+  const decay=(a,d)=>invExp(mul(q(a,d),L));
+  const eps=q(epsNumer,100000), c=div(mul(eps,q(c1)),eg);
+  const C=add(sub(a,q(5,8)),mul(q(5,8),eps));
+  const J=add(mul(q(15,11),a),mul(q(15,8),eps));
+  const I=add(sub(add(mul(q(3,8),log(5,3)),log(8,5)),q(3,8)),mul(q(3,8),eps));
+  const P=sub(one,div(q(32),mul(L,L)));
+  const F=mul(q(16),sub(one,delta),div(
+    sub(mul(two,log(s100-100,100)),div(mul(q(3),eps,q(c2),invExp(q(s100-200,100))),eg)),
+    q(s100,100)));
+  const G=add(mul(q(4),J),mul(q(16),c,I),mul(q(10),rho,decay(1,6),add(two,c)));
+  const A=mul(b,rho,L,decay(400-s100,800));
+  const B=mul(b,rho,L,decay(1,24),C);
+  const R=mul(q(211,1000),exp(mul(q(3,4),ln2)),rho,L,decay(1,8));
+  const net=sub(mul(P,sub(F,G)),add(A,B,mul(q(2,3),R)));
+  const [p0,f0,g0,a0,b0,r0,k0]=limits;
+  for (const [x,limit] of [[P,p0],[F,f0],[net,k0*10]]) assert.ok(x[0]>q(limit,10000)[1]);
+  for (const [x,limit] of [[G,g0],[A,a0],[B,b0],[R,r0]]) assert.ok(x[1]<q(limit,10000)[0]);
+  // Compare the exact rational coefficients that enter the Lean theorem.
+  const [p,f,g,h,j,r,k]=limits.map(BigInt);
+  assert.ok(3n*p*(f-g) > 10000n*(3n*(h+j)+2n*r+30n*k));
+  console.log('Shared product at N >= 10^'+power);
+  for (const [label,x] of Object.entries({P,F,G,A,B,R,net})) console.log(label, show(x[0]), show(x[1]));
+}
+shared({power:31,s100:344,epsNumer:113,c1:115,c2:116,limits:[9937,80543,56937,2003,5396,34,1603]});
+shared({power:40,s100:350,epsNumer:28,c1:109,c2:110,limits:[9962,83245,54307,1209,2932,4,2468]});
+console.log('Both sets of thresholds in SharedSieve.lean passed.');

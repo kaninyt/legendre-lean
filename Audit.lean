@@ -8,6 +8,10 @@ import Richert
 import CubicTail
 import CountTransfer
 import Incidence
+import OddProgression
+import AbelBound
+import PrimeColumns
+import SharedSieve
 #print axioms Windows.split
 #print axioms Windows.excess_lower
 #print axioms Windows.lower
@@ -106,3 +110,27 @@ import Incidence
 #print axioms Incidence.repeats_le
 #print axioms Incidence.square_bound
 #print axioms CountTransfer.square_products
+#print axioms OddProgression.translate
+#print axioms OddProgression.discrepancy
+#print axioms OddProgression.common_multiple
+#print axioms OddProgression.exact_summand
+#print axioms OddProgression.total_bound
+#print axioms OddProgression.odd_bound
+#print axioms OddProgression.odd_multiples_bound
+#print axioms AbelBound.weighted
+#print axioms AbelBound.cross
+#print axioms AbelBound.linear_mono
+#print axioms AbelBound.ratio_mono
+#print axioms AbelBound.caps
+#print axioms AbelBound.clipped_mono
+#print axioms AbelBound.upper_branch
+#print axioms AbelBound.upper_cap
+#print axioms AbelBound.clipped_error
+#print axioms AbelBound.sieve_weights
+#print axioms PrimeColumns.flatten_loss
+#print axioms PrimeColumns.column_le
+#print axioms PrimeColumns.charge
+#print axioms SharedSieve.finish
+#print axioms SharedSieve.from_31
+#print axioms SharedSieve.from_40
+#print axioms CountTransfer.extract

@@ -1,5 +1,16 @@
 # 相邻平方数之间的筛法与空窗口 · Lean 4
 
+**第四轮进展**　记 $X=n^2+2n-1$，$r_3$ 为 $(n^2,n^2+2n)$ 中至多含三个质因子（计重数）的整数个数。本轮在外部显式线性筛等估计下得到以下数量下界。详见 [推导与证书说明](SHARED.md)。
+
+| 范围 | 下界 | Lean 条件定理 |
+| --- | --- | --- |
+| $n^2\ge10^{31}$ | $r_3>1.603\,n/\log X$ | [SharedSieve.from_31](SharedSieve.lean) |
+| $n^2\ge10^{40}$ | $r_3>2.468\,n/\log X$ | [SharedSieve.from_40](SharedSieve.lean) |
+
+Lean 已验证[等差数列余项](OddProgression.lean)、[有限分部求和](AbelBound.lean)、[按质因子计数](PrimeColumns.lean)及给定整数证书后的推理。外部解析估计、实数运算到整数证书的衔接仍需纸面证明。两个下界都没有解决勒让德猜想。
+
+For square starts at least $10^{31}$ and $10^{40}$, the fourth round derives respective lower-bound coefficients of 1.603 and 2.468, conditional on external analytic estimates. Lean verifies the finite deductions from the explicit hypotheses. See [the exact statements](SharedSieve.lean) and [the analytic argument](SHARED.md).
+
 **第三轮进展**　设 $n^2\ge10^{31}$，$X=n^2+2n-1$。沿用 Campbell 的计数对象，结合外部显式线性筛估计，本轮推导出区间 $(n^2,n^2+2n)$ 内至多含三个质因子（计重数）的整数个数大于 $1.394\,n/\log X$。Lean 核验了有限计数和从明确前提到下界的推理。解析估计及实数推导尚未完整形式化。详见 [推导、适用范围与复核方法](WEIGHTS.md)。
 
 | 结果 | 前提 | 入口 |
@@ -128,11 +139,12 @@ node check.mjs
 node check-sieve.mjs
 node check-pairs.mjs
 node check-weights.mjs
+node check-product.mjs
 ```
 
-`Audit.lean` 逐一输出 98 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
+`Audit.lean` 逐一输出 122 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
 
-还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。第二轮脚本检查平方因子计数，第三轮脚本检验半素数构造、奇平方自由数界和有理数区间计算。有限测试仅用于排查实现错误。
+还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。第二轮脚本检查平方因子计数，第三轮脚本检验半素数构造、奇平方自由数界和有理数区间计算。第四轮增加部分乘积界的有限区间验证，并复核两组新系数。有限测试仅用于排查实现错误。
 
 ## 文献与适用范围
 

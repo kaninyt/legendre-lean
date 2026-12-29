@@ -75,6 +75,31 @@ private theorem few_count (bs : List (List Group)) :
 
 /-- The output consists of actual distinct integers. Each product has a list of
 one, two or three primes as witness, with repeated primes allowed. -/
+theorem extract {n X D K : Nat} (bs : List (List Group))
+    (hn : 0 < n)
+    (nd : (bs.map value).Nodup)
+    (within : ∀ gs ∈ bs, n*n < value gs ∧ value gs < (n+1)*(n+1) ∧ value gs ≤ X)
+    (cert : ∀ gs ∈ bs, ∀ g ∈ gs, Prime g.p)
+    (bound : K < 1000*(D*small (bs.map pack))) :
+    ∃ vs : List Nat, vs.Nodup ∧ K < 1000*(D*vs.length) ∧
+      ∀ v ∈ vs, n*n < v ∧ v < (n+1)*(n+1) ∧ v ≤ X ∧
+        ∃ ps : List Nat, 1 ≤ ps.length ∧ ps.length ≤ 3 ∧
+          product ps = v ∧ ∀ p ∈ ps, Prime p := by
+  refine ⟨(bs.filter few).map value, nd.sublist ((List.filter_sublist).map value),
+    by rw [few_count]; exact bound, ?_⟩
+  intro v hv
+  obtain ⟨gs,m,rfl⟩ := List.mem_map.mp hv
+  obtain ⟨mem,fs⟩ := List.mem_filter.mp m
+  obtain ⟨lo,hi,size⟩ := within _ mem
+  obtain ⟨len,eq,ps⟩ := expansion gs (fun g h => cert gs mem g h)
+  refine ⟨lo,hi,size,factors gs,?_,by rw [len]; exact of_decide_eq_true fs,eq,ps⟩
+  by_cases e : (factors gs).length = 0
+  · rw [List.length_eq_zero_iff.mp e, product] at eq
+    have : 1 ≤ n*n := Nat.mul_pos hn hn
+    omega
+  · omega
+
+
 theorem distinct_products {n X D t : Nat} (bs : List (List Group))
     (hn : 0 < n) (hx : 1 < X) (ht : 0 < t)
     (nd : (bs.map value).Nodup)
@@ -93,20 +118,7 @@ theorem distinct_products {n X D t : Nat} (bs : List (List Group))
     obtain ⟨lo,hi,size⟩ := within gs m
     exact valid_of_powers gs hx lo hi size (fun g h => (cert gs m g h).2)
   have bound := transfer _ ok ht (by simpa using main) cost squares
-  refine ⟨(bs.filter few).map value, nd.sublist ((List.filter_sublist).map value),
-    by rw [few_count]; exact bound, ?_⟩
-  intro v hv
-  obtain ⟨gs,m,rfl⟩ := List.mem_map.mp hv
-  obtain ⟨mem,fs⟩ := List.mem_filter.mp m
-  obtain ⟨lo,hi,size⟩ := within _ mem
-  obtain ⟨len,eq,ps⟩ := expansion gs (fun g h => (cert gs mem g h).1)
-  refine ⟨lo,hi,size,factors gs,?_,by rw [len]; exact of_decide_eq_true fs,eq,ps⟩
-  by_cases e : (factors gs).length = 0
-  · rw [List.length_eq_zero_iff.mp e, product] at eq
-    have : 1 ≤ n*n := Nat.mul_pos hn hn
-    omega
-  · omega
-
+  exact extract bs hn nd within (fun gs a g h => (cert gs a g h).1) bound
 
 /-- The square term is discharged using the actual prime-square sum over
 the interval. The remaining scale condition compares D and t only.
@@ -146,6 +158,7 @@ theorem square_products {n D t : Nat} (hn : 10^31 ≤ n^2) (ht : 0 < t)
     exact ⟨((ok gs a).2 g m).1, cert gs a g m⟩
 
 #print axioms square_products
+#print axioms extract
 #print axioms transfer
 #print axioms distinct_products
 end CountTransfer

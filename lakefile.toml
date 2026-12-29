@@ -1,6 +1,6 @@
 name = "legendre-lean"
-version = "0.2.0"
-defaultTargets = ["Bounds", "SplitSix", "GapCover", "SieveTail"]
+version = "0.3.0"
+defaultTargets = ["Bounds", "SplitSix", "GapCover", "SieveTail", "ManyPairs", "OddRemainder", "Richert", "CubicTail", "Incidence", "CountTransfer"]
 
 [leanOptions]
 warningAsError = true
@@ -34,3 +34,21 @@ name = "SieveScale"
 
 [[lean_lib]]
 name = "SieveTail"
+
+[[lean_lib]]
+name = "ManyPairs"
+
+[[lean_lib]]
+name = "OddRemainder"
+
+[[lean_lib]]
+name = "Richert"
+
+[[lean_lib]]
+name = "CubicTail"
+
+[[lean_lib]]
+name = "CountTransfer"
+
+[[lean_lib]]
+name = "Incidence"

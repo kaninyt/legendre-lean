@@ -1,5 +1,16 @@
 # 相邻平方数之间的筛法与空窗口 · Lean 4
 
+**第三轮进展**　设 $n^2\ge10^{31}$，$X=n^2+2n-1$。沿用 Campbell 的计数对象，结合外部显式线性筛估计，本轮推导出区间 $(n^2,n^2+2n)$ 内至多含三个质因子（计重数）的整数个数大于 $1.394\,n/\log X$。Lean 核验了有限计数和从明确前提到下界的推理。解析估计及实数推导尚未完整形式化。详见 [推导、适用范围与复核方法](WEIGHTS.md)。
+
+| 结果 | 前提 | 入口 |
+| --- | --- | --- |
+| 至多三个质因子的不同整数的计数下界 | 筛后总数、权重损失和尺度等显式条件 | [CountTransfer.lean](CountTransfer.lean) |
+| 扩大到 $p<X^{1/3}$ 后的平方因子误差上界 $0.211H^{3/4}$ | $n^2\ge10^{31}$，不依赖数表 | [CubicTail.lean](CubicTail.lean)、[Incidence.lean](Incidence.lean) |
+| 不同奇平方自由数的数量至多 $0.415L$ | 各数都不超过整数 $L\ge7257$ | [OddRemainder.lean](OddRemainder.lean) |
+| 有限范围内每段至少 3 亿个不同半素数 | 假设相应的有限质数间距上界，范围见[第 6 节](WEIGHTS.md) | [ManyPairs.lean](ManyPairs.lean) |
+
+The third round gives a conditional lower bound for the number of integers with at most three prime factors, counted with multiplicity. Lean checks the combinatorial arguments and the transfer from explicit inequalities. The analytic sieve inputs remain external. The separate bound of 300 million distinct semiprimes per interval assumes finite prime-gap data. These results leave Legendre's conjecture open.
+
 **第二轮进展**　对 Campbell 引理 4.3 的平方起点情形，本仓库把平方因子计数上界的常数从 **0.297 降至 0.206**，并用 Lean 4.24.0 验证。另有一条依赖有限质数间距数据的半素数计数定理。详见 [研究说明与证明索引](SIEVE.md)。
 
 | 结果 | 前提 | 入口 |
@@ -113,11 +124,15 @@ $$
 ```sh
 lake build
 lake env lean -DwarningAsError=true Audit.lean
+node check.mjs
+node check-sieve.mjs
+node check-pairs.mjs
+node check-weights.mjs
 ```
 
-`Audit.lean` 逐一输出 72 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
+`Audit.lean` 逐一输出 98 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
 
-还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。另见第二轮的 `node check-sieve.mjs`。有限测试仅用于排查实现错误。
+还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。第二轮脚本检查平方因子计数，第三轮脚本检验半素数构造、奇平方自由数界和有理数区间计算。有限测试仅用于排查实现错误。
 
 ## 文献与适用范围
 

@@ -36,7 +36,7 @@ theorem upper_cutoff {X H b : Nat} (hH : 4000000000000000 ≤ H)
   rw [Nat.mul_right_comm (2^400)]
   exact Nat.le_trans (Nat.mul_le_mul_right _ h3) (by rw [← Nat.pow_add]; exact Nat.le_refl _)
 
-private theorem scale_cutoff {H a T : Nat} (hH : 4000000000000000 ≤ H)
+theorem scale_cutoff {H a T : Nat} (hH : 4000000000000000 ≤ H)
     (ha : H ≤ 2*a^4) (ht : H^3 < (T+1)^4) :
     1000000000 ≤ T ∧ 1000*H ≤ 1190*a*T := by
   have ht' : 1000000000 ≤ T := by
@@ -61,9 +61,9 @@ private theorem scale_cutoff {H a T : Nat} (hH : 4000000000000000 ≤ H)
   rw [Nat.mul_assoc 1190]
   exact ⟨ht', by omega⟩
 
-private theorem rounding {H a k T : Nat} (ha : 7498 ≤ a) (ht : 1000000000 ≤ T)
-    (h : 1000*H ≤ 1190*a*T) (hk : 80*k ≤ T) :
-    1636*(H/(a-1)+k) + 570000*(H/(a*a)+1) ≤ 2060*T := by
+theorem division_bounds {H a T : Nat} (ha : 7498 ≤ a) (ht : 1000000000 ≤ T)
+    (h : 1000*H ≤ 1190*a*T) :
+    1000*(H/(a-1)) ≤ 1191*T ∧ 1000000*(H/(a*a)+1) ≤ 159*T := by
   have h1 : 1000*(H/(a-1)) ≤ 1191*T := by
     apply Nat.le_of_mul_le_mul_right _ (show 0 < a-1 by omega)
     rw [Nat.mul_assoc 1000, Nat.mul_sub (1191*T), Nat.mul_one, Nat.mul_assoc 1191]
@@ -80,6 +80,12 @@ private theorem rounding {H a k T : Nat} (ha : 7498 ≤ a) (ht : 1000000000 ≤ 
     have m := Nat.mul_le_mul_left (1000*(H/(a*a))) ha
     rw [Nat.mul_comm _ 7498] at m
     omega
+  exact ⟨h1,h2⟩
+
+private theorem rounding {H a k T : Nat} (ha : 7498 ≤ a) (ht : 1000000000 ≤ T)
+    (h : 1000*H ≤ 1190*a*T) (hk : 80*k ≤ T) :
+    1636*(H/(a-1)+k) + 570000*(H/(a*a)+1) ≤ 2060*T := by
+  obtain ⟨h1,h2⟩ := division_bounds ha ht h
   omega
 
 /-- If S satisfies the elementary wheel estimate, then
@@ -98,5 +104,7 @@ theorem convert {S H a k : Nat} (hH : 4000000000000000 ≤ H)
 
 #print axioms fourth_floor
 #print axioms upper_cutoff
+#print axioms scale_cutoff
+#print axioms division_bounds
 #print axioms convert
 end SieveScale

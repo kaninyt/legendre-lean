@@ -2,6 +2,12 @@ import Bounds
 import SplitSix
 import GapCover
 import SieveTail
+import ManyPairs
+import OddRemainder
+import Richert
+import CubicTail
+import CountTransfer
+import Incidence
 #print axioms Windows.split
 #print axioms Windows.excess_lower
 #print axioms Windows.lower
@@ -74,3 +80,29 @@ import SieveTail
 #print axioms SieveTail.rounded_estimate
 #print axioms SieveTail.square_estimate
 #print axioms SieveTail.full_square_estimate
+#print axioms ManyPairs.transfer_array
+#print axioms ManyPairs.campbell_range
+#print axioms ManyPairs.extended_range
+#print axioms OddRemainder.candidate_count
+#print axioms OddRemainder.support_le
+#print axioms OddRemainder.count_le
+#print axioms Richert.third
+#print axioms Richert.row_bound
+#print axioms Richert.accounting
+#print axioms Richert.valid_of_powers
+#print axioms Richert.rounded_loss
+#print axioms CubicTail.upper_cutoff
+#print axioms CubicTail.uniform
+#print axioms CubicTail.cutoffs
+#print axioms CubicTail.interval_estimate
+#print axioms CubicTail.rounded_estimate
+#print axioms CubicTail.square_estimate
+#print axioms CubicTail.full_square_estimate
+#print axioms CountTransfer.transfer
+#print axioms CountTransfer.distinct_products
+#print axioms SieveScale.scale_cutoff
+#print axioms SieveScale.division_bounds
+#print axioms Incidence.square_dvd
+#print axioms Incidence.repeats_le
+#print axioms Incidence.square_bound
+#print axioms CountTransfer.square_products

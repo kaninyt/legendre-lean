@@ -5,7 +5,7 @@ import { performance } from 'node:perf_hooks';
 const start = performance.now();
 const counts = {
   boards: 0, lowerBounds: 0, balancedBoards: 0, balancedEqualities: 0,
-  phaseTests: 0, admissiblePhases: 0, gainChecks: 0, strictImprovements: 0, sharpChecks: 0, familyChecks: 0, squareIntervals: 0, squareGains: 0,
+  phaseTests: 0, admissiblePhases: 0, gainChecks: 0, strictImprovements: 0, sharpChecks: 0, familyChecks: 0, splitChecks: 0, squareIntervals: 0, squareGains: 0,
 };
 
 // Brute force only: inspect individual cells in each possible window.
@@ -67,6 +67,11 @@ for (let n = 1; n <= 13; ++n) {
       ++counts.phaseTests;
       if (!avoidsThree(marks, x0)) continue;
       ++counts.admissiblePhases;
+      for (let t=1; t<=n+3; t+=3) {
+        assert.ok(2*n+2*m <= 2*(m+1)*t + 3*empty(board,2*t)+2);
+        assert.ok(4*n <= 4*(m+1)*t + 2*m + 3*empty(board,2*t+2)+5);
+        ++counts.splitChecks;
+      }
       if (q % 3 !== 1) continue;
       const W = empty(board, 2 * q) + empty(board, 2 * q + 2);
       const rhs = 4 * r + Math.abs(2 * r - m);

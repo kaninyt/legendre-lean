@@ -1,4 +1,7 @@
 import Bounds
+import SplitSix
+import GapCover
+import SieveTail
 #print axioms Windows.split
 #print axioms Windows.excess_lower
 #print axioms Windows.lower
@@ -45,3 +48,29 @@ import Bounds
 #print axioms Bounds.pooled_corrected
 #print axioms Bounds.cells_four
 #print axioms Bounds.example_four
+#print axioms SplitSix.uniform_bounds
+#print axioms SplitSix.separate
+#print axioms SplitSix.square_uniform
+#print axioms SplitSix.square_separate
+#print axioms GapCover.transfer
+#print axioms GapCover.campbell_range
+#print axioms GapCover.extended_range
+#print axioms Wheel.cnt_zero
+#print axioms Wheel.cnt_step
+#print axioms Wheel.prime_good
+#print axioms Wheel.density_exact
+#print axioms Wheel.density
+#print axioms Wheel.density_fine
+#print axioms SieveScale.fourth_floor
+#print axioms SieveScale.upper_cutoff
+#print axioms SieveScale.convert
+#print axioms SieveTail.multiples_eq
+#print axioms SieveTail.weight_le
+#print axioms SieveTail.weighted
+#print axioms SieveTail.uniform
+#print axioms SieveTail.root_spec
+#print axioms SieveTail.cutoffs
+#print axioms SieveTail.interval_estimate
+#print axioms SieveTail.rounded_estimate
+#print axioms SieveTail.square_estimate
+#print axioms SieveTail.full_square_estimate

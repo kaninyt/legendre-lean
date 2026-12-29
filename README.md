@@ -1,4 +1,16 @@
-# 相邻平方数之间的空窗口 · Lean 4
+# 相邻平方数之间的筛法与空窗口 · Lean 4
+
+**第二轮进展**　对 Campbell 引理 4.3 的平方起点情形，本仓库把平方因子计数上界的常数从 **0.297 降至 0.206**，并用 Lean 4.24.0 验证。另有一条依赖有限质数间距数据的半素数计数定理。详见 [研究说明与证明索引](SIEVE.md)。
+
+| 结果 | 前提 | 入口 |
+| --- | --- | --- |
+| 平方因子误差上界 $0.206H^{3/4}$ | $n^2\ge 10^{31}$，不依赖数表 | [SieveTail.lean](SieveTail.lean) |
+| 有限范围内每个区间至少 4,700 万个不同半素数 | 假设相应的有限质数间距上界 | [GapCover.lean](GapCover.lean) |
+| 模 3 下两种宽度分别有下界 | $q\equiv1\bmod3$ | [SplitSix.lean](SplitSix.lean) |
+
+The second round proves a bound of $0.206H^{3/4}$ for the prime-square sum in [Campbell, Lemma 4.3](https://doi.org/10.1016/j.jnt.2026.07.014) at square starting points, compared with the published coefficient 0.297. The separate semiprime count explicitly assumes a finite prime-gap bound. No claim is made that the coefficient is optimal or that Legendre's conjecture has been resolved.
+
+## 第一轮结果
 
 **已证明**　只知道区间内有多少个质数，也能给出无质数小区间的数量下界。再用上质数避开 3 的倍数这一条件，有些情况下能得到严格更强的下界。两族抽象排列能达到加强后的界。
 
@@ -103,9 +115,9 @@ lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-`Audit.lean` 逐一输出 46 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
+`Audit.lean` 逐一输出 72 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
 
-还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。有限测试仅用于排查实现错误。
+还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。另见第二轮的 `node check-sieve.mjs`。有限测试仅用于排查实现错误。
 
 ## 文献与适用范围
 
@@ -114,4 +126,4 @@ lake env lean -DwarningAsError=true Audit.lean
 - [Claude / Anthropic, More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line, 第 1.2 节 与 Lemma 3.2](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf#page=2) 启发了用前两阶矩估计非零项数的做法。这里独立证明整数计数版本，不使用论文的零点分布结论。
 - [OpenAI, Numerical certificate for prime gaps at most 186, 第 2.4 节 式 (2.27)](https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps_numerics.pdf#page=18) 中的有理参数 Young 估计启发了 `scaled`。存在无穷多对小间距质数不能排除个别很大的间距。
 
-**仍缺的关键一步**　当 $m=0$ 时，所有窗口自然为空，本文的不等式仍然相容。要用这些引理证明勒让德猜想，还需要独立的估计来排除这种情形。
+**仍缺的关键一步**　当 $m=0$ 时，所有窗口自然为空，第一轮的空窗口不等式仍然相容。要用这些引理证明勒让德猜想，还需要独立的估计来排除这种情形。

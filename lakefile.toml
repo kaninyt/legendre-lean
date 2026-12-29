@@ -1,6 +1,6 @@
 name = "legendre-lean"
-version = "0.1.0"
-defaultTargets = ["Bounds"]
+version = "0.2.0"
+defaultTargets = ["Bounds", "SplitSix", "GapCover", "SieveTail"]
 
 [leanOptions]
 warningAsError = true
@@ -19,3 +19,18 @@ name = "Moments"
 
 [[lean_lib]]
 name = "Bounds"
+
+[[lean_lib]]
+name = "SplitSix"
+
+[[lean_lib]]
+name = "GapCover"
+
+[[lean_lib]]
+name = "Wheel"
+
+[[lean_lib]]
+name = "SieveScale"
+
+[[lean_lib]]
+name = "SieveTail"

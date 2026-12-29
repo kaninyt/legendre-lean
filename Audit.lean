@@ -12,6 +12,13 @@ import OddProgression
 import AbelBound
 import PrimeColumns
 import SharedSieve
+import PrimeSupply
+import PrimeLayers
+import PairRange
+import QuotientOverlap
+import SparseBound
+import PackGrid
+import ThinWindows
 #print axioms Windows.split
 #print axioms Windows.excess_lower
 #print axioms Windows.lower
@@ -134,3 +141,30 @@ import SharedSieve
 #print axioms SharedSieve.from_31
 #print axioms SharedSieve.from_40
 #print axioms CountTransfer.extract
+#print axioms PrimeSupply.transfer
+#print axioms PrimeSupply.capacity_lower
+#print axioms PrimeSupply.uniform
+#print axioms PrimeSupply.direct
+#print axioms PrimeLayers.count_layers
+#print axioms PrimeLayers.sum_le_capacity
+#print axioms PrimeLayers.layers
+#print axioms PairRange.count
+#print axioms PairRange.campbell_range
+#print axioms PairRange.extended_range
+#print axioms PairRange.record_range
+#print axioms QuotientOverlap.same_ratio
+#print axioms QuotientOverlap.off_diagonal
+#print axioms QuotientOverlap.unique_pair
+#print axioms QuotientOverlap.same_index
+#print axioms QuotientOverlap.selection
+#print axioms SparseBound.separate
+#print axioms SparseBound.disjoint_bound
+#print axioms SparseBound.exception_bound
+#print axioms PackGrid.pack
+#print axioms PackGrid.width45
+#print axioms PackGrid.pack45
+#print axioms PackGrid.grid45
+#print axioms ThinWindows.disjoint_sum
+#print axioms ThinWindows.majority
+#print axioms ThinWindows.count
+#print axioms ThinWindows.grid_count

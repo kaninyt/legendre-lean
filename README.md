@@ -1,5 +1,16 @@
 # 相邻平方数之间的筛法与空窗口 · Lean 4
 
+**第五轮进展**　本轮研究恰好等于两个不同质数乘积的整数，两个方向的假设和结论各不相同。
+
+| 研究对象 | 本轮结果 | 证明范围 |
+| --- | --- | --- |
+| [有限范围每个平方区间](PAIRS.md) | $70\,500\,000\,000\,000\le n\le78\,000\,000\,000\,000\,000$ 时每段至少 200 亿个不同半素数，更大的两个条件范围见正文 | Lean 证明从有限素数间距和分层质数计数界到结论的推理。后者在文中由 Büthe 的估计导出 |
+| [较小因子随区间位置增长](EXCEPTIONS.md) | 对充分大的 $M$，$M\le n\le2M$ 中除 $O_\varepsilon(M^{8/55+\varepsilon})$ 个例外外，每段有 $\gg_\varepsilon M/\log M$ 个半素数，较小因子在 $[M^{1/6},M^{2/11}]$ | Lean 验证交叠、选取、短区间放置和例外数传递。渐近推导使用 Järviniemi 定理 3.2 及素数定理 |
+
+定理和文献之间的衔接说明见各自的研究笔记。两条结果均未证明每个相邻平方开区间都含质数，也不声称文献最优。
+
+The fifth round studies products of two distinct primes. The finite-range count takes a prime-gap cover and prime-count estimates as inputs. The separate exceptional-set argument concerns growing smaller factors. Lean checks the finite steps, with the analytic inputs and asymptotic deductions documented separately.
+
 **第四轮进展**　记 $X=n^2+2n-1$，$r_3$ 为 $(n^2,n^2+2n)$ 中至多含三个质因子（计重数）的整数个数。本轮在外部显式线性筛等估计下得到以下数量下界。详见 [推导与证书说明](SHARED.md)。
 
 | 范围 | 下界 | Lean 条件定理 |
@@ -140,11 +151,13 @@ node check-sieve.mjs
 node check-pairs.mjs
 node check-weights.mjs
 node check-product.mjs
+node check-layers.mjs
+node check-overlap.mjs
 ```
 
-`Audit.lean` 逐一输出 122 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
+`Audit.lean` 逐一输出 149 条公开定理的公理依赖。检查结果只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。源码不含 `sorry`、`admit`、`native_decide` 或自设公理。
 
-还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。第二轮脚本检查平方因子计数，第三轮脚本检验半素数构造、奇平方自由数界和有理数区间计算。第四轮增加部分乘积界的有限区间验证，并复核两组新系数。有限测试仅用于排查实现错误。
+还可以运行 `node check.mjs` 做独立交叉检查。程序逐格枚举 $1\le n\le13$ 的 16,382 种奇数位子集，执行 393,220 次单宽下界检查，另测两个取等族的 202 个样本和 $2\le n\le300$ 的真实平方区间。第二轮脚本检查平方因子计数，第三轮脚本检验半素数构造、奇平方自由数界和有理数区间计算。第四轮增加部分乘积界的有限区间验证，并复核两组新系数。第五轮检验分层计数、区间交叠和短区间放置。有限测试仅用于排查实现错误。
 
 ## 文献与适用范围
 

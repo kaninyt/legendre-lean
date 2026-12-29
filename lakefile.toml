@@ -1,6 +1,6 @@
 name = "legendre-lean"
-version = "0.4.0"
-defaultTargets = ["Bounds", "SplitSix", "GapCover", "SieveTail", "ManyPairs", "OddRemainder", "Richert", "CubicTail", "Incidence", "CountTransfer", "OddProgression", "SharedSieve"]
+version = "0.5.0"
+defaultTargets = ["Bounds", "SplitSix", "GapCover", "SieveTail", "ManyPairs", "OddRemainder", "Richert", "CubicTail", "Incidence", "CountTransfer", "OddProgression", "SharedSieve", "PairRange", "QuotientOverlap", "SparseBound", "PackGrid", "ThinWindows"]
 
 [leanOptions]
 warningAsError = true
@@ -64,3 +64,24 @@ name = "PrimeColumns"
 
 [[lean_lib]]
 name = "SharedSieve"
+
+[[lean_lib]]
+name = "PrimeSupply"
+
+[[lean_lib]]
+name = "PrimeLayers"
+
+[[lean_lib]]
+name = "PairRange"
+
+[[lean_lib]]
+name = "QuotientOverlap"
+
+[[lean_lib]]
+name = "SparseBound"
+
+[[lean_lib]]
+name = "PackGrid"
+
+[[lean_lib]]
+name = "ThinWindows"
